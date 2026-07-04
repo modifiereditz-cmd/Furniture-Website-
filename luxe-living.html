@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Living — Modern Furniture for Home &amp; Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --black:#1F1F1F;
+    --gray:#F5F5F5;
+    --wood:#8B5E3C;
+    --wood-dark:#6B4A2F;
+    --gold:#D4AF37;
+    --gold-soft:rgba(212,175,55,0.16);
+    --line:rgba(31,31,31,0.1);
+    --max:1280px;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--black);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 48px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--wood);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 28px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all .35s var(--ease);
+    cursor:pointer;
+    border:1px solid transparent;
+    white-space:nowrap;
+  }
+  .btn-dark{background:var(--black);color:var(--white);}
+  .btn-dark:hover{background:var(--wood-dark);}
+  .btn-outline{border-color:var(--black);color:var(--black);}
+  .btn-outline:hover{border-color:var(--gold);background:var(--black);color:var(--white);}
+  .btn-gold{background:var(--gold);color:var(--black);}
+  .btn-gold:hover{background:var(--black);color:var(--gold);}
+
+  /* ---------- inlay divider signature ---------- */
+  .inlay{
+    width:100%;
+    height:34px;
+    position:relative;
+  }
+  .inlay svg{width:100%;height:100%;}
+  .inlay path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1.4;
+    opacity:.55;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:background .3s;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 48px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:.02em;
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+  }
+  .logo span{color:var(--wood);}
+  .nav-links{display:flex;gap:40px;align-items:center;}
+  .nav-links a{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.03em;
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--gold);
+    transition:width .3s var(--ease);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:28px;}
+  .burger{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px,5vw,68px);
+    margin:22px 0 26px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--wood);
+  }
+  .hero p.lede{
+    font-size:17px;
+    line-height:1.7;
+    color:#4a4a4a;
+    max-width:460px;
+    margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:16px;align-items:center;margin-bottom:44px;}
+  .hero-meta{
+    display:flex;gap:36px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{display:flex;flex-direction:column;gap:2px;}
+  .hero-meta b{font-family:'Fraunces',serif;font-size:26px;font-weight:500;}
+  .hero-meta span{font-size:12px;color:#767676;letter-spacing:.02em;}
+
+  .hero-art{
+    position:relative;
+    aspect-ratio:1/1.05;
+    background:var(--gray);
+    border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .hero-art .swatch-dot{
+    position:absolute;bottom:26px;left:26px;
+    display:flex;align-items:center;gap:10px;
+    background:var(--white);
+    padding:10px 16px 10px 10px;
+    border-radius:100px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+  }
+  .swatch-dot .dot{width:28px;height:28px;border-radius:50%;background:var(--wood);flex-shrink:0;}
+  .swatch-dot span{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+  .swatch-dot small{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:#767676;font-size:11px;}
+
+  #chairPath{
+    stroke-dasharray:1600;
+    stroke-dashoffset:1600;
+    animation:draw 2.6s var(--ease) forwards .3s;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  /* ---------- ticker ---------- */
+  .ticker-section{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:26px 0;
+    background:var(--black);
+    overflow:hidden;
+  }
+  .ticker-track{
+    display:flex;
+    width:max-content;
+    animation:scroll 26s linear infinite;
+  }
+  .ticker-track span{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--white);
+    opacity:.6;
+    padding:0 44px;
+    white-space:nowrap;
+    display:flex;
+    align-items:center;
+    gap:44px;
+  }
+  .ticker-track span::after{content:'—';color:var(--gold);opacity:1;font-style:normal;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- section shell ---------- */
+  section{padding:110px 0;}
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:56px;
+  }
+  .section-head h2{font-size:clamp(30px,3.4vw,44px);margin-top:16px;max-width:520px;}
+  .section-head p{max-width:340px;font-size:15px;line-height:1.7;color:#5c5c5c;padding-bottom:6px;}
+
+  /* ---------- collections ---------- */
+  .collections-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .collection-card{
+    background:var(--gray);
+    border-radius:4px;
+    padding:36px 32px 32px;
+    position:relative;
+    min-height:400px;
+    display:flex;flex-direction:column;
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .collection-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(31,31,31,.1);}
+  .collection-card .num{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--wood);
+    margin-bottom:auto;
+  }
+  .collection-card .icon-wrap{
+    width:100%;height:150px;
+    display:flex;align-items:center;justify-content:center;
+    margin:18px 0 26px;
+  }
+  .collection-card svg{width:100%;height:100%;}
+  .collection-card h3{font-size:24px;margin-bottom:10px;}
+  .collection-card p{font-size:14px;color:#5c5c5c;line-height:1.6;margin-bottom:22px;}
+  .card-link{
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    margin-top:auto;
+  }
+  .card-link svg{width:14px;height:14px;transition:transform .3s var(--ease);}
+  .collection-card:hover .card-link svg{transform:translateX(4px);}
+
+  /* ---------- craft / signature section ---------- */
+  .craft{background:var(--black);color:var(--white);}
+  .craft .section-head p{color:rgba(255,255,255,.55);}
+  .craft .eyebrow{color:var(--gold);}
+  .craft .eyebrow::before{background:var(--gold);}
+  .craft-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .craft-copy p{
+    font-size:16px;
+    line-height:1.85;
+    color:rgba(255,255,255,.68);
+    margin-bottom:24px;
+    max-width:480px;
+  }
+  .craft-stats{
+    display:flex;gap:44px;
+    margin-top:38px;
+    padding-top:32px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  .craft-stats b{
+    font-family:'Fraunces',serif;font-size:34px;font-weight:500;
+    display:block;color:var(--gold);
+  }
+  .craft-stats span{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.02em;}
+
+  .materials{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .material-swatch{
+    aspect-ratio:1/.72;
+    border-radius:3px;
+    position:relative;
+    padding:18px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    overflow:hidden;
+  }
+  .material-swatch::before{
+    content:'';position:absolute;inset:0;opacity:.9;
+  }
+  .material-swatch b{
+    position:relative;z-index:1;
+    font-family:'Fraunces',serif;font-weight:500;font-size:16px;
+  }
+  .material-swatch span{position:relative;z-index:1;font-size:11px;opacity:.75;}
+  .m-walnut::before{background:linear-gradient(150deg,#8B5E3C,#5c3d26);}
+  .m-brass::before{background:linear-gradient(150deg,#c9a24a,#8a6f2e);}
+  .m-gold::before{background:linear-gradient(150deg,#D4AF37,#a9872b);}
+  .m-boucle::before{background:linear-gradient(150deg,#e9e6df,#cfcac0);}
+  .m-boucle b,.m-boucle span{color:#1F1F1F;}
+  .m-walnut b,.m-brass b,.m-gold b{color:#fff;}
+  .m-walnut span,.m-brass span,.m-gold span{color:rgba(255,255,255,.75);}
+
+  /* ---------- spotlight ---------- */
+  .spotlight .wrap{
+    display:grid;
+    grid-template-columns:.95fr 1.05fr;
+    gap:70px;
+    align-items:center;
+  }
+  .spotlight-art{
+    background:var(--gray);
+    border-radius:4px;
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+    padding:40px;
+  }
+  .spotlight-copy .eyebrow{margin-bottom:18px;}
+  .spotlight-copy h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:20px;}
+  .spotlight-copy p.desc{font-size:16px;line-height:1.8;color:#5c5c5c;max-width:460px;margin-bottom:32px;}
+  .spec-list{margin-bottom:36px;}
+  .spec-list li{
+    display:flex;justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .spec-list li span:first-child{color:#767676;}
+  .spec-list li span:last-child{font-weight:700;}
+  .price-row{display:flex;align-items:center;gap:24px;}
+  .price-row .price{font-family:'Fraunces',serif;font-size:28px;}
+
+  /* ---------- spaces ---------- */
+  .spaces-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:2px;
+    background:var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .space-tile{
+    background:var(--white);
+    aspect-ratio:.78/1;
+    padding:24px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;
+    transition:background .35s;
+  }
+  .space-tile:hover{background:var(--gray);}
+  .space-tile svg{
+    position:absolute;top:26px;left:24px;
+    width:30px;height:30px;
+    stroke:var(--wood);
+  }
+  .space-tile h4{font-size:16px;font-weight:600;font-family:'Fraunces',serif;font-weight:500;margin-bottom:4px;}
+  .space-tile p{font-size:12.5px;color:#767676;line-height:1.5;}
+
+  /* ---------- testimonials ---------- */
+  .testimonials{background:var(--gray);}
+  .test-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .test-card{
+    background:var(--white);
+    padding:38px 32px;
+    display:flex;flex-direction:column;
+  }
+  .test-card .quote-mark{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:44px;color:var(--gold);line-height:1;margin-bottom:12px;
+  }
+  .test-card p.quote{font-size:15px;line-height:1.75;color:#333;margin-bottom:26px;flex-grow:1;}
+  .test-person{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--line);}
+  .test-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--wood);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Fraunces',serif;font-size:14px;flex-shrink:0;
+  }
+  .test-person b{display:block;font-size:13.5px;}
+  .test-person span{font-size:12px;color:#767676;}
+
+  /* ---------- cta banner ---------- */
+  .cta-banner{
+    background:var(--wood);
+    color:var(--white);
+    padding:90px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-banner .wrap{
+    display:flex;justify-content:space-between;align-items:center;gap:40px;
+    position:relative;z-index:1;
+  }
+  .cta-banner h2{font-size:clamp(28px,3.4vw,42px);max-width:560px;color:#fff;}
+  .cta-banner .eyebrow{color:var(--gold);}
+  .cta-banner .eyebrow::before{background:var(--gold);}
+  .cta-banner-actions{display:flex;gap:16px;flex-shrink:0;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--black);color:rgba(255,255,255,.7);padding:80px 0 32px;}
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1.2fr;
+    gap:50px;
+    padding-bottom:56px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .footer-brand .logo{color:#fff;margin-bottom:18px;}
+  .footer-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.5);max-width:280px;}
+  .footer-col h5{
+    font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+    color:rgba(255,255,255,.4);margin-bottom:20px;font-weight:700;
+  }
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{font-size:14px;color:rgba(255,255,255,.75);transition:color .25s;}
+  .footer-col ul li a:hover{color:var(--gold);}
+  .newsletter-form{
+    display:flex;
+    border-bottom:1px solid rgba(255,255,255,.3);
+    padding-bottom:10px;
+    margin-top:6px;
+  }
+  .newsletter-form input{
+    background:transparent;border:none;outline:none;
+    color:#fff;font-size:14px;flex-grow:1;font-family:'Manrope',sans-serif;
+  }
+  .newsletter-form input::placeholder{color:rgba(255,255,255,.4);}
+  .newsletter-form button{
+    background:none;border:none;color:var(--gold);
+    font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+  }
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:28px;font-size:12.5px;color:rgba(255,255,255,.4);
+  }
+  .footer-bottom .socials{display:flex;gap:20px;}
+  .footer-bottom .socials a{color:rgba(255,255,255,.55);}
+  .footer-bottom .socials a:hover{color:var(--gold);}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .wrap{padding:0 28px;}
+    nav{padding:18px 28px;}
+    .collections-grid{grid-template-columns:repeat(2,1fr);}
+    .spaces-grid{grid-template-columns:repeat(3,1fr);}
+    .test-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;row-gap:40px;}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:440px;margin:0 auto;}
+    .craft-grid{grid-template-columns:1fr;}
+    .spotlight .wrap{grid-template-columns:1fr;}
+    .spaces-grid{grid-template-columns:repeat(2,1fr);}
+    .section-head{flex-direction:column;align-items:flex-start;gap:14px;}
+    .cta-banner .wrap{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width:540px){
+    .collections-grid{grid-template-columns:1fr;}
+    .spaces-grid{grid-template-columns:1fr 1fr;}
+    .hero-meta{flex-wrap:wrap;row-gap:18px;}
+    .footer-top{grid-template-columns:1fr;}
+    section{padding:76px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">LUXE<span>·</span>LIVING</a>
+    <div class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#craft">Craft</a>
+      <a href="#spaces">Spaces</a>
+      <a href="#testimonials">Testimonials</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-dark">Book a Consultation</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Modern Furniture, Made to Last</div>
+        <h1>Furniture, <em>engineered</em><br>like architecture.</h1>
+        <p class="lede">Solid-wood and hand-finished pieces for homes, studios, and hospitality spaces — designed with an architect's precision and a craftsman's patience.</p>
+        <div class="hero-ctas">
+          <a href="#collections" class="btn btn-dark">Explore Collections</a>
+          <a href="#contact" class="btn btn-outline">Book a Consultation</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>18</b><span>Years in Craft</span></div>
+          <div><b>4,200+</b><span>Spaces Furnished</span></div>
+          <div><b>92%</b><span>Client Referral Rate</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:78%;height:78%;">
+          <path id="chairPath" d="M110 60 C 110 40, 130 30, 150 30 L 250 30 C 270 30, 290 40, 290 60 L 290 190 L 270 190 L 270 70 C 270 58, 262 50, 250 50 L 150 50 C 138 50, 130 58, 130 70 L 130 350 L 110 350 Z M 110 250 L 290 250 L 290 270 L 110 270 Z M 120 350 L 120 400 M 280 350 L 280 400 M 130 300 L 60 300 C 50 300, 45 305, 45 315 L 45 340 M 270 300 L 340 300 C 350 300, 355 305, 355 315 L 355 340"
+            stroke="#8B5E3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="swatch-dot">
+          <div class="dot"></div>
+          <span>Walnut &amp; Brass<small>The Meridian Chair</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="inlay wrap">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0 17 Q 150 0, 300 17 T 600 17 T 900 17 T 1200 17"/></svg>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-section">
+    <div class="ticker-track">
+      <span>Homeowners</span><span>Interior Designers</span><span>Offices</span><span>Hotels</span><span>Cafés</span>
+      <span>Homeowners</span><span>Interior Designers</span><span>Offices</span><span>Hotels</span><span>Cafés</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section id="collections">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Collections</div>
+          <h2>Three collections. One design language.</h2>
+        </div>
+        <p>Each collection is built around how a space is actually used — from a quiet home office to a hotel lobby that never sleeps.</p>
+      </div>
+
+      <div class="collections-grid">
+        <div class="collection-card reveal">
+          <div class="num">01 — Living</div>
+          <div class="icon-wrap">
+            <svg viewBox="0 0 200 120" fill="none"><path d="M20 90 L20 55 C20 48 25 44 32 44 L168 44 C175 44 180 48 180 55 L180 90 M20 90 L14 90 L14 100 L26 100 L26 90 M180 90 L174 90 L174 100 L186 100 L186 90 M20 70 L180 70" stroke="#8B5E3C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Living Collection</h3>
+          <p>Sofas, lounge chairs, and case goods for homes — sized for real rooms, upholstered in performance fabrics.</p>
+          <a href="#contact" class="card-link">View Pieces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="collection-card reveal">
+          <div class="num">02 — Office</div>
+          <div class="icon-wrap">
+            <svg viewBox="0 0 200 120" fill="none"><path d="M40 30 L160 30 L160 85 L40 85 Z M40 85 L20 100 M160 85 L180 100 M70 100 L70 60 M130 100 L130 60" stroke="#8B5E3C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Office Collection</h3>
+          <p>Desks, task seating, and storage systems that make an eight-hour day feel considerably shorter.</p>
+          <a href="#contact" class="card-link">View Pieces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="collection-card reveal">
+          <div class="num">03 — Hospitality</div>
+          <div class="icon-wrap">
+            <svg viewBox="0 0 200 120" fill="none"><circle cx="100" cy="55" r="34" stroke="#8B5E3C" stroke-width="3.5"/><path d="M100 89 L100 100 M70 55 L40 55 M130 55 L160 55" stroke="#8B5E3C" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Hospitality Collection</h3>
+          <p>Contract-grade tables, banquettes, and lounge sets built for hotels and cafés that run all day.</p>
+          <a href="#contact" class="card-link">View Pieces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT / SIGNATURE -->
+  <section class="craft" id="craft">
+    <div class="wrap">
+      <div class="craft-grid">
+        <div class="craft-copy reveal">
+          <div class="eyebrow">The Inlay</div>
+          <h2 style="color:#fff;font-size:clamp(28px,3.2vw,40px);margin:18px 0 22px;">A thin gold line runs through every piece we make.</h2>
+          <p>It starts as a literal detail — a brass or gold inlay set by hand into a walnut tabletop — and becomes the idea behind everything we build: precision, restraint, and one deliberate detail per piece, never more.</p>
+          <p>Our workshop pairs solid hardwoods with brass, brushed steel, and boiled wool, finished by a small team who sign the underside of every frame they complete.</p>
+          <div class="craft-stats">
+            <div><b>6</b><span>Materials Used, Total</span></div>
+            <div><b>40+</b><span>Hrs of Handwork / Piece</span></div>
+            <div><b>1</b><span>Signature Detail, Always</span></div>
+          </div>
+        </div>
+        <div class="materials reveal">
+          <div class="material-swatch m-walnut"><b>Walnut</b><span>Solid, air-dried 12 months</span></div>
+          <div class="material-swatch m-brass"><b>Brass</b><span>Hand-brushed hardware</span></div>
+          <div class="material-swatch m-gold"><b>Gold Inlay</b><span>The signature detail</span></div>
+          <div class="material-swatch m-boucle"><b>Boucle</b><span>Performance upholstery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="inlay wrap">
+    <svg viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0 17 Q 150 34, 300 17 T 600 17 T 900 17 T 1200 17"/></svg>
+  </div>
+
+  <!-- SPOTLIGHT -->
+  <section class="spotlight">
+    <div class="wrap">
+      <div class="spotlight-art reveal">
+        <svg viewBox="0 0 300 320" fill="none" style="width:80%;">
+          <path d="M60 40 C60 25 72 15 88 15 L212 15 C228 15 240 25 240 40 L240 150 L220 150 L220 50 C220 40 213 33 203 33 L97 33 C87 33 80 40 80 50 L80 260 L60 260 Z M60 200 L240 200 L240 218 L60 218 Z M70 260 L70 300 M230 260 L230 300 M80 235 L30 235 C22 235 18 240 18 248 L18 270 M220 235 L270 235 C278 235 282 240 282 248 L282 270"
+          stroke="#8B5E3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="150" cy="24" r="3" fill="#D4AF37"/>
+        </svg>
+      </div>
+      <div class="spotlight-copy reveal">
+        <div class="eyebrow">Featured Piece</div>
+        <h2>The Meridian Chair</h2>
+        <p class="desc">Our most-specified lounge chair — a solid walnut frame, a single brass inlay along the armrest, and a boucle seat that softens with use rather than wearing out.</p>
+        <ul class="spec-list">
+          <li><span>Frame</span><span>Solid Walnut</span></li>
+          <li><span>Upholstery</span><span>Performance Boucle</span></li>
+          <li><span>Signature Detail</span><span>Brass Inlay Armrest</span></li>
+          <li><span>Lead Time</span><span>6–8 Weeks, Made to Order</span></li>
+        </ul>
+        <div class="price-row">
+          <span class="price">$2,480</span>
+          <a href="#contact" class="btn btn-gold">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section id="spaces" style="background:var(--gray);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Who We Furnish</div>
+          <h2>Built for the spaces you already run.</h2>
+        </div>
+        <p>Whichever side of the door you're furnishing, the brief stays the same: fewer, better pieces.</p>
+      </div>
+      <div class="spaces-grid reveal">
+        <div class="space-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+          <h4>Homeowners</h4>
+          <p>Considered pieces for rooms you actually live in.</p>
+        </div>
+        <div class="space-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>
+          <h4>Interior Designers</h4>
+          <p>Trade pricing, tear sheets, and made-to-spec finishes.</p>
+        </div>
+        <div class="space-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 9v11"/></svg>
+          <h4>Offices</h4>
+          <p>Desking and storage that scale from 5 seats to 500.</p>
+        </div>
+        <div class="space-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21V10l9-7 9 7v11M3 21h18M8 21v-5h8v5"/></svg>
+          <h4>Hotels</h4>
+          <p>Contract-grade durability that still feels residential.</p>
+        </div>
+        <div class="space-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 8h16l-1 5a6 6 0 01-6 5h-2a6 6 0 01-6-5L4 8zM8 8V5a2 2 0 012-2h4a2 2 0 012 2v3"/></svg>
+          <h4>Cafés</h4>
+          <p>Tables and seating built for six-day turnover, daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">In Their Words</div>
+          <h2>Trusted by the people who spec furniture for a living.</h2>
+        </div>
+      </div>
+      <div class="test-grid reveal">
+        <div class="test-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote">I've specified Luxe Living pieces on eleven projects now. The finishes hold up to renders and to real life, which is rarer than it should be.</p>
+          <div class="test-person">
+            <div class="test-avatar">A</div>
+            <div><b>Anjali Rao</b><span>Principal, Rao Interior Studio</span></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote">We refurnished three lobby lounges with the Hospitality collection. Two years of daily guest traffic in, the brass hasn't dulled and the frames haven't loosened.</p>
+          <div class="test-person">
+            <div class="test-avatar">M</div>
+            <div><b>Marcus Ferreira</b><span>General Manager, Aldermere Hotels</span></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="quote">Our café seats turn over hundreds of times a week. The Hospitality chairs are the first set in five years I haven't had to patch or replace.</p>
+          <div class="test-person">
+            <div class="test-avatar">S</div>
+            <div><b>Sofia Lindqvist</b><span>Owner, Kaffe &amp; Ko</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="contact">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Start a Project</div>
+        <h2>Bring your space to a designer for an hour — no charge, no obligation.</h2>
+      </div>
+      <div class="cta-banner-actions">
+        <a href="#" class="btn btn-dark">Book a Consultation</a>
+        <a href="#" class="btn" style="border:1px solid rgba(255,255,255,.5);color:#fff;">Request a Catalog</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">LUXE·LIVING</a>
+        <p>Modern furniture for homes, offices, and hospitality spaces — built by hand in small batches, finished with one signature gold inlay.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#collections">Living Collection</a></li>
+          <li><a href="#collections">Office Collection</a></li>
+          <li><a href="#collections">Hospitality Collection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#craft">Our Craft</a></li>
+          <li><a href="#spaces">Trade Program</a></li>
+          <li><a href="#testimonials">Journal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Stay in the Loop</h5>
+        <p style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:14px;">New pieces and studio notes, once a month.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Luxe Living. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
